@@ -20,7 +20,9 @@ const MatchCard = ({ match }) => {
   return (
     <div
       className="match-card"
-      onClick={() => navigate(`/pertandingan/${match.id}`)}
+      onClick={() =>
+        navigate(`/pertandingan/${match.id}`, { state: { matchData: match } })
+      }
       style={{ cursor: "pointer" }}
     >
       <div className="match-date">

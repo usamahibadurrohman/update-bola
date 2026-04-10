@@ -1,36 +1,42 @@
-import { useParams, useNavigate } from "react-router-dom";
-import { useMatchDetail } from "../hooks/useMatchDetail";
-
+import { useLocation, useNavigate } from "react-router-dom";
 const MatchDetailPage = () => {
-  const { id } = useParams();
+  const location = useLocation();
   const navigate = useNavigate();
-  const { matchData, loading } = useMatchDetail(id);
-
-  if (loading) {
-    return (
-      <div className="container">
-        <p
-          className="loading-text"
-          style={{ marginTop: "50px", textAlign: "center" }}
-        >
-          Menyiapkan laporan pandangan mata ... 🏟️
-        </p>
-      </div>
-    );
-  }
+  const matchData = location.state?.matchData;
 
   if (!matchData) {
     return (
       <div className="container">
-        <button onClick={() => navigate(-1)} className="btn-liga btn-back">
-          ⬅ Kembali
-        </button>
-        <p className="loading-text detail-center">
-          Data pertandingan tidak ditemukan.
-        </p>
+        <div className="detail-center">
+          <h2 style={{ color: "#dc3545" }}>Oops data hilang</h2>
+          <p className="loading-text">
+            Kamu merefresh halaman ya? Silahkan pilih ulang pertandingan dari
+            jadwal
+          </p>
+          <button
+            onClick={() => navigate("/pertandingan")}
+            className="btn-liga btn-back"
+            style={{ marginTop: "20px" }}
+          >
+            ⬅ Kembali
+          </button>
+        </div>
       </div>
     );
   }
+
+  // if (loading) {
+  //   return (
+  //     <div className="container">
+  //       <p
+  //         className="loading-text"
+  //         style={{ marginTop: "50px", textAlign: "center" }}
+  //       >
+  //         Menyiapkan laporan pandangan mata ... 🏟️
+  //       </p>
+  //     </div>
+  //   );
+  // }
 
   const match = matchData;
   const dateObj = new Date(match.utcDate);

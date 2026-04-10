@@ -1,10 +1,13 @@
 // navbar component
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
+import useAuthStore from "../store/authStore";
 
 const Navbar = () => {
   const location = useLocation();
   const [isMenuOpen, setisMenuOpen] = useState(false);
+
+  const { user, logout } = useAuthStore();
 
   const tutupMenu = () => setisMenuOpen(false);
 
@@ -32,6 +35,26 @@ const Navbar = () => {
         >
           Pertandingan
         </Link>
+
+        {user ? (
+          <div className="nav-profile">
+            <img src={user.avatar} alt="PP" className="profile-pic" />
+            <span className="profile-name">{user.nickname}</span>
+            <button
+              className="btn-logout"
+              onClick={() => {
+                logout();
+                tutupMenu();
+              }}
+            >
+              Keluar
+            </button>
+          </div>
+        ) : (
+          <Link to="/login" className="btn-login">
+            Login / Daftar
+          </Link>
+        )}
       </div>
     </nav>
   );

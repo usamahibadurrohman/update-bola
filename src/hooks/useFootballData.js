@@ -7,9 +7,9 @@ export const useFootballData = (kodeLiga) => {
     const ambilDataBola = async () => {
       setLoading(true);
       try {
-        const response = await fetch(`/v4/competitions/${kodeLiga}/standings`, {
-          headers: { "X-Auth-Token": "e7717f1bb7eb4e32b42448d99432a3a5" },
-        });
+        const response = await fetch(
+          `${import.meta.env.VITE_API_BASE_URL}/api/klasemen/${kodeLiga}`,
+        );
         const data = await response.json();
 
         if (data.standings) {
@@ -26,5 +26,5 @@ export const useFootballData = (kodeLiga) => {
     }
   }, [kodeLiga]);
 
-  return {klasemen, loading};
+  return { klasemen, loading };
 };
